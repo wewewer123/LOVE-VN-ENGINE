@@ -94,10 +94,10 @@ jobs:
     #- name: move info.plist
     #  run: mv Buildtools/info.plist game/info.plist #it's not done yet so commenting this out for now
     - uses: actions/checkout@v3
-    - uses: nhartland/love-build@master
+    - uses: nhartland/love-build@v1
       id: love-build
       with:
-        app_name: 'Love VN Engine'
+        app_name: 'Love-VN-Engine'  # No spaces, the Linux build fails on them
         love_version: '11.4'
         source_dir: 'game'
     - uses: actions/upload-artifact@v4
@@ -112,3 +112,7 @@ jobs:
       with:
         name: win64-build
         path: ${{ steps.love-build.outputs.win64-filename }}
+    - uses: actions/upload-artifact@v4
+      with:
+        name: linux-build
+        path: ${{ steps.love-build.outputs.linux_x86_64-filename }}
