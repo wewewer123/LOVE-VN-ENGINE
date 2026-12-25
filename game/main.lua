@@ -93,7 +93,7 @@ function RewindVideo()
 end
 
 function love.textinput(text)
-	if AskForName and love.system.getOS() == "Horizon" then
+	if AskForName and love._os == "horizon" then
 		love.keyboard.setTextInput(false)
 		AskForName = false
 		Name = text
@@ -125,8 +125,8 @@ function love.mousepressed(x, y, button, istouch, presses)
 end
 
 function love.touchpressed(id, x, y, dx, dy, pressure)
-	if love.system.getOS() == "Horizon" then 
-		if love.system.getModel() == "RED" or love.system.getModel() == "CTR" or love.system.getModel() == "SPR" or love.system.getModel() == "KTR" or love.system.getModel() == "FTR" or love.system.getModel() == "JAN" then --Any of the 2/3DS models
+	if string.lower(love.system.getOS()) == "horizon" then 
+		if love._console == "3ds" then
 			MouseHandeler(x, y, BottomScreenWidth, BottomScreenHeight)
 		else
 			MouseHandeler(x, y, ScreenWidth, ScreenHeight)
@@ -289,13 +289,13 @@ if RequireTouch ~= true and AskForName ~= true then
 			PlayingSong = true
 		end
 	else
-		if button == "a" then
+		if button == "a" and QuestionFindLine[1] ~= nil then
 			QuestionAwnser = 1
 		end
-		if button == "b" then
+		if button == "b" and QuestionFindLine[2] ~= nil then
 			QuestionAwnser = 2
 		end
-		if button == "x" then
+		if button == "x" and QuestionFindLine[3] ~= nil then
 			QuestionAwnser = 3
 		end
 		DrawNext()
@@ -329,6 +329,7 @@ function DrawNext()
 	if Line > #ScriptContainer then
 		MusicThread:wait()
 		love.event.quit()
+		return
 	end
 
 	if Line <= 0 then
@@ -348,7 +349,7 @@ function DrawNext()
 	NewMusic()
 	TouchList()
 
-	if ScriptContainer[Line].name ~= nil or Line == 10 then
+	if ScriptContainer[Line].name ~= nil then
 		if ScriptContainer[Line].name == "Name" or ScriptContainer[Line].name == "name" or ScriptContainer[Line].name == "MC" or ScriptContainer[Line].name == "MCi" or ScriptContainer[Line].name == true then
 			Speaker = Name
 		else
@@ -373,10 +374,10 @@ function DrawNext()
 						end
 					end
 				end
-				if QuesitonNotfication == false then
+				if QuestionFindLine[i] == nil then
 					for u = 1,#ScriptContainer,1 do
 						if ScriptContainer[u].text then
-							if ScriptContainer[u].text:find(ScriptContainer[Line].question[i*2]) and i ~= Line then
+							if ScriptContainer[u].text:find(ScriptContainer[Line].question[i*2]) and u ~= Line then
 								QuestionFindLine[i] = u
 								QuesitonNotfication = true
 							end
@@ -391,6 +392,7 @@ function DrawNext()
 		if tonumber(ScriptContainer[Line].move) then
 			Line = tonumber(ScriptContainer[Line].move)
 			DrawNext()
+			return
 		else
 			GotoText = ScriptContainer[Line].move
 			for i = 1,#ScriptContainer,1 do
@@ -407,6 +409,7 @@ function DrawNext()
 					if ScriptContainer[i].text:find(GotoText) and i ~= Line then
 						Line = i
 						DrawNext()
+						return
 					end
 				end
 			end
@@ -530,12 +533,8 @@ function DrawCharacter()
 		if ScriptContainer[Line].char1 == "nothing" then
 			Character = love.graphics.newTextBatch(font, "")
 		else
-			if love.system.getOS() == "Horizon" and love.filesystem.getInfo(ScriptContainer[Line].char1 .. ".t3x") ~= nil then
-				if love.system.getModel() == "RED" or love.system.getModel() == "CTR" or love.system.getModel() == "SPR" or love.system.getModel() == "KTR" or love.system.getModel() == "FTR" or love.system.getModel() == "JAN" then --Any of the supported ds models
-					Character = love.graphics.newImage(ScriptContainer[Line].char1..".t3x")
-				else
-					Character = love.graphics.newImage(ScriptContainer[Line].char1)
-				end
+			if love._console == "3ds" and love.filesystem.getInfo(ScriptContainer[Line].char1 .. ".t3x") ~= nil then
+				Character = love.graphics.newImage(ScriptContainer[Line].char1..".t3x")
 			else
 				Character = love.graphics.newImage(ScriptContainer[Line].char1)
 			end
@@ -546,12 +545,8 @@ function DrawCharacter()
 		if ScriptContainer[Line].char2 == "nothing" then
 			SecondaryCharacter = love.graphics.newTextBatch(font, "")
 		else
-			if love.system.getOS() == "Horizon" and love.filesystem.getInfo(ScriptContainer[Line].char1 .. ".t3x") ~= nil then
-				if love.system.getModel() == "RED" or love.system.getModel() == "CTR" or love.system.getModel() == "SPR" or love.system.getModel() == "KTR" or love.system.getModel() == "FTR" or love.system.getModel() == "JAN" then --Any of the supported ds models
-					SecondaryCharacter = love.graphics.newImage(ScriptContainer[Line].char2..".t3x")
-				else
-					SecondaryCharacter = love.graphics.newImage(ScriptContainer[Line].char2)
-				end
+			if love._console == "3ds" and love.filesystem.getInfo(ScriptContainer[Line].char2 .. ".t3x") ~= nil then
+				SecondaryCharacter = love.graphics.newImage(ScriptContainer[Line].char2..".t3x")
 			else
 				SecondaryCharacter = love.graphics.newImage(ScriptContainer[Line].char2)
 			end
