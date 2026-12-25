@@ -1,12 +1,7 @@
 name: Handle Update
 
 on:
-  push:  # Trigger on push to any branch
-    branches: 
-      - main  # All branches
-  pull_request:  # Trigger on pull requests to any branch
-    branches: 
-      - main  # All branches
+  push:  # Runs on every push, on any branch
 
 jobs:
   loveFile:
@@ -31,8 +26,25 @@ jobs:
           name: game.love
           path: game.love
 
+  emptyBase:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add main.lua to the empty base
+        run: cp game/main.lua EmptyGame/main.lua  # EmptyGame holds everything except main.lua, so there is only one main.lua to maintain
+
+      - name: Upload the empty base as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: EmptyGame  # Downloads as EmptyGame.zip
+          path: EmptyGame/
+
   website:
-    runs-on: ubuntu-latest  # You can adjust the runner to a different OS if needed
+    if: github.ref == 'refs/heads/main'  # Only publish the site from main
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
