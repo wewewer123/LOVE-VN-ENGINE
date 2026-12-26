@@ -88,7 +88,7 @@ function RewindVideo()
 end
 
 function love.textinput(text)
-	if AskForName and love._console == "3ds" then
+	if AskForName and love._console then
 		love.keyboard.setTextInput(false)
 		AskForName = false
 		Name = text
@@ -103,8 +103,8 @@ function CheckKeyboard()
 			love.keyboard.setTextInput(true)
 			--love.keyboard.setTextInput("basic", false, "Please enter your name:")
 			--love.keyboard.setTextInput(true, {type = "basic", hint = "Please enter the mc's name:"}) --type = "basic", 
-			AskForName = false
-			Line=Line-1
+			--AskForName = false
+			--Line=Line-1
 		else
 			love.keyboard.setTextInput(true)
 		end
@@ -685,7 +685,7 @@ if AskForName ~= true then
 				love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
 				love.graphics.draw(Character, 0, 0+(240-(Character:getHeight()*0.75)), 0, 0.75, 0.75)
 				love.graphics.draw(SecondaryCharacter, 400-(SecondaryCharacter:getWidth()*0.75), 0+(240-(SecondaryCharacter:getHeight()*0.75)), 0, 0.75, 0.75)	
-				if RequireTouch or QuestionNotification then
+				if RequireTouch or QuesitonNotfication then
 					love.graphics.printf(Speaker, NameFont, 0, 0, 400, "center", 0, 1, 1)
 					love.graphics.printf(ScriptText, font, 0, 40, 400, "center", 0, 1, 1)
 				end
@@ -695,7 +695,7 @@ if AskForName ~= true then
 					love.graphics.draw(Image, (BottomScreenWidth-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getWidth()))/2, (BottomScreenHeight-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight()))
 					return
 				end
-				if not QuestionNotification then
+				if not QuesitonNotfication then
 					love.graphics.printf(Speaker, NameFont, 0, 0, 320, "center", 0, 1, 1)
 					love.graphics.printf(ScriptText, font, 0, 40, 320, "center", 0, 1, 1)
 				end
@@ -756,9 +756,9 @@ function love.draw(screen)
 if AskForName == true then
 	if screen ~= "left" and screen ~= "right" then
 		if love._console == "3ds" then --2/3DS models
-				AskForName = false
-				Line = Line - 1
-				DrawNext()
+				--AskForName = false
+				--Line = Line - 1
+				--DrawNext()
 		else
 			love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
 			love.graphics.draw(textbox, (ScreenWidth-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getHeight()))/6, 0, math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight()))
