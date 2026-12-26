@@ -529,8 +529,8 @@ function DrawImage()
 end
 
 function DrawCharacter()
-	if ScriptContainer[Line].char1 ~= 0 and ScriptContainer[Line].char1 ~= nil and ScriptContainer[Line].char1 ~= "" and love.filesystem.getInfo(ScriptContainer[Line].char1) ~= nil then
-		if ScriptContainer[Line].char1 == "nothing" then
+	if ScriptContainer[Line].char1 ~= 0 and ScriptContainer[Line].char1 ~= nil and ScriptContainer[Line].char1 ~= "" then
+		if ScriptContainer[Line].char1 == "nothing" or love.filesystem.getInfo(ScriptContainer[Line].char1) == nil then
 			Character = love.graphics.newText(font, "")
 		else
 			if love._console == "3ds" and love.filesystem.getInfo(ScriptContainer[Line].char1 .. ".t3x") ~= nil then
@@ -541,8 +541,8 @@ function DrawCharacter()
 		end
 	end
 
-	if ScriptContainer[Line].char2 ~= 0 and ScriptContainer[Line].char2 ~= nil and ScriptContainer[Line].char2 ~= "" and love.filesystem.getInfo(ScriptContainer[Line].char2) ~= nil then
-		if ScriptContainer[Line].char2 == "nothing" then
+	if ScriptContainer[Line].char2 ~= 0 and ScriptContainer[Line].char2 ~= nil and ScriptContainer[Line].char2 ~= "" then
+		if ScriptContainer[Line].char2 == "nothing" or love.filesystem.getInfo(ScriptContainer[Line].char2) == nil then
 			SecondaryCharacter = love.graphics.newText(font, "")
 		else
 			if love._console == "3ds" and love.filesystem.getInfo(ScriptContainer[Line].char2 .. ".t3x") ~= nil then
@@ -696,7 +696,7 @@ if AskForName ~= true then
 				love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
 				love.graphics.draw(Character, 0, 0+(240-(Character:getHeight()*0.75)), 0, 0.75, 0.75)
 				love.graphics.draw(SecondaryCharacter, 400-(SecondaryCharacter:getWidth()*0.75), 0+(240-(SecondaryCharacter:getHeight()*0.75)), 0, 0.75, 0.75)	
-				if RequireTouch then
+				if RequireTouch or QuestionNotification then
 					love.graphics.printf(Speaker, NameFont, 0, 0, 400, "center", 0, 1, 1)
 					love.graphics.printf(ScriptText, font, 0, 40, 400, "center", 0, 1, 1)
 				end
@@ -706,8 +706,10 @@ if AskForName ~= true then
 					love.graphics.draw(Image, (BottomScreenWidth-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getWidth()))/2, (BottomScreenHeight-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight()))
 					return
 				end
-				love.graphics.printf(Speaker, NameFont, 0, 0, 320, "center", 0, 1, 1)
-				love.graphics.printf(ScriptText, font, 0, 40, 320, "center", 0, 1, 1)
+				if not QuestionNotification then
+					love.graphics.printf(Speaker, NameFont, 0, 0, 320, "center", 0, 1, 1)
+					love.graphics.printf(ScriptText, font, 0, 40, 320, "center", 0, 1, 1)
+				end
 				if LoadingMusic then
 					love.graphics.printf("Loading Song", font, 0, 180, 320, "center", 0, 1, 1)
 				end
