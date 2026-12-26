@@ -11,18 +11,13 @@ function love.load()
 	NameFont = love.graphics.newFont(30)
 	AnnounceFont = love.graphics.newFont(35)
 	
-	if love._os ~= "horizon" then
+	if love._console ~= "3ds" then --love.system.getModel() ~= "RED" and love.system.getModel() ~= "CTR" and love.system.getModel() ~= "SPR" and love.system.getModel() ~= "KTR" and love.system.getModel() ~= "FTR" and love.system.getModel() ~= "JAN" then --None of the 2/3DS models
 		ScreenWidth, ScreenHeight = love.graphics.getDimensions( )
 		textbox = love.graphics.newImage("textbox.png")
 	else
-		if love._console ~= "3ds" then --love.system.getModel() ~= "RED" and love.system.getModel() ~= "CTR" and love.system.getModel() ~= "SPR" and love.system.getModel() ~= "KTR" and love.system.getModel() ~= "FTR" and love.system.getModel() ~= "JAN" then --None of the 2/3DS models
-			ScreenWidth, ScreenHeight = love.graphics.getDimensions( )
-			textbox = love.graphics.newImage("textbox.png")
-		else
-			ScreenWidth, ScreenHeight = love.graphics.getDimensions("left")
-			BottomScreenWidth, BottomScreenHeight = 320, 240 --hardcoded cause detection doesn't work (anymore?)
-			textbox = love.graphics.newText(font, "")
-		end
+		ScreenWidth, ScreenHeight = love.graphics.getDimensions("left")
+		BottomScreenWidth, BottomScreenHeight = 320, 240 --hardcoded cause detection doesn't work (anymore?)
+		textbox = love.graphics.newText(font, "")
 	end
 
 	Song = love.audio.newSource("silent.mp3", "stream")
@@ -93,7 +88,7 @@ function RewindVideo()
 end
 
 function love.textinput(text)
-	if AskForName and love._os == "horizon" then
+	if AskForName and love._console == "3ds" then
 		love.keyboard.setTextInput(false)
 		AskForName = false
 		Name = text
@@ -104,14 +99,12 @@ end
 
 function CheckKeyboard()
 	if AskForName then
-		if love._os ~= "horizon" then
-			if love._console == "3ds" then --All of the 2/3DS models
-				love.keyboard.setTextInput(True)
-				--love.keyboard.setTextInput("basic", false, "Please enter your name:")
-				--love.keyboard.setTextInput(true, {type = "basic", hint = "Please enter the mc's name:"}) --type = "basic", 
-				AskForName = false
-				Line=Line-1
-			end
+		if love._console == "3ds" then --All of the 2/3DS models
+			love.keyboard.setTextInput(true)
+			--love.keyboard.setTextInput("basic", false, "Please enter your name:")
+			--love.keyboard.setTextInput(true, {type = "basic", hint = "Please enter the mc's name:"}) --type = "basic", 
+			AskForName = false
+			Line=Line-1
 		else
 			love.keyboard.setTextInput(true)
 		end
@@ -125,12 +118,8 @@ function love.mousepressed(x, y, button, istouch, presses)
 end
 
 function love.touchpressed(id, x, y, dx, dy, pressure)
-	if string.lower(love.system.getOS()) == "horizon" then 
-		if love._console == "3ds" then
-			MouseHandeler(x, y, BottomScreenWidth, BottomScreenHeight)
-		else
-			MouseHandeler(x, y, ScreenWidth, ScreenHeight)
-		end
+	if love._console == "3ds" then
+		MouseHandeler(x, y, BottomScreenWidth, BottomScreenHeight)
 	else
 		MouseHandeler(x, y, ScreenWidth, ScreenHeight)
 	end
@@ -747,17 +736,11 @@ if AskForName ~= true then
 	end
 else -- still gotta add 3ds support (still gotta implement this in its entirity)
 	if screen ~= "left" and screen ~= "right" then
-		if love._os == "horizon" then
-			if love._console ~= "3ds" then --None of the 2/3DS models
-				love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
-				love.graphics.draw(textbox, (ScreenWidth-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getHeight()))/6, 0, math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight()))
-				love.graphics.printf("Before we start, please enter your name:", AnnounceFont, 0, ScreenHeight/4, ScreenWidth, "center", 0, 1, 1)
-				love.graphics.printf(Name, NameFont, 0, ScreenHeight/3.5, ScreenWidth, "center", 0, 1, 1)
-			else --2/3DS
-				--AskForName = false
-				--Line = Line - 1
-				--DrawNext()
-			end
+		if love._console == "3ds" then --2/3DS models
+			 --2/3DS
+			--AskForName = false
+			--Line = Line - 1
+			--DrawNext()
 		else
 			love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
 			love.graphics.draw(textbox, (ScreenWidth-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getHeight()))/6, 0, math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight()))
@@ -772,17 +755,10 @@ end
 function love.draw(screen)
 if AskForName == true then
 	if screen ~= "left" and screen ~= "right" then
-		if love._os == "horizon" then
-			if love._console ~= "3ds" then --None of the 2/3DS models
-				love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
-				love.graphics.draw(textbox, (ScreenWidth-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getHeight()))/6, 0, math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight()))
-				love.graphics.printf("Before we start, please enter your name:", AnnounceFont, 0, ScreenHeight/4, ScreenWidth, "center", 0, 1, 1)
-				love.graphics.printf(Name, NameFont, 0, ScreenHeight/3.5, ScreenWidth, "center", 0, 1, 1)
-			else --2/3DS
+		if love._console == "3ds" then --2/3DS models
 				AskForName = false
 				Line = Line - 1
 				DrawNext()
-			end
 		else
 			love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
 			love.graphics.draw(textbox, (ScreenWidth-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight())*textbox:getHeight()))/6, 0, math.min(ScreenWidth/textbox:getWidth(), ScreenHeight/textbox:getHeight()))
