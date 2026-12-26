@@ -531,7 +531,7 @@ end
 function DrawCharacter()
 	if ScriptContainer[Line].char1 ~= 0 and ScriptContainer[Line].char1 ~= nil and ScriptContainer[Line].char1 ~= "" and love.filesystem.getInfo(ScriptContainer[Line].char1) ~= nil then
 		if ScriptContainer[Line].char1 == "nothing" then
-			Character = love.graphics.newTextBatch(font, "")
+			Character = love.graphics.newText(font, "")
 		else
 			if love._console == "3ds" and love.filesystem.getInfo(ScriptContainer[Line].char1 .. ".t3x") ~= nil then
 				Character = love.graphics.newImage(ScriptContainer[Line].char1..".t3x")
@@ -543,7 +543,7 @@ function DrawCharacter()
 
 	if ScriptContainer[Line].char2 ~= 0 and ScriptContainer[Line].char2 ~= nil and ScriptContainer[Line].char2 ~= "" and love.filesystem.getInfo(ScriptContainer[Line].char2) ~= nil then
 		if ScriptContainer[Line].char2 == "nothing" then
-			SecondaryCharacter = love.graphics.newTextBatch(font, "")
+			SecondaryCharacter = love.graphics.newText(font, "")
 		else
 			if love._console == "3ds" and love.filesystem.getInfo(ScriptContainer[Line].char2 .. ".t3x") ~= nil then
 				SecondaryCharacter = love.graphics.newImage(ScriptContainer[Line].char2..".t3x")
