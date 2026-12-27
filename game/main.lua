@@ -32,6 +32,8 @@ function love.load()
 		MobileMode = false
 	end
 
+	buttons = {"A", "B", "X"}
+
 	Name=NameRead
 	PlayingSong = true
 	LoadingMusic = false
@@ -679,52 +681,54 @@ end
 
 function DrawScreen(Screen)
 if AskForName ~= true then
-	if love._os == "horizon" then 
-		if love._console == "3ds" then --Any of the 2/3DS models
-			if Screen ~= "bottom" then --400*2x240
-				love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
-				love.graphics.draw(Character, 0, 0+(240-(Character:getHeight()*0.75)), 0, 0.75, 0.75)
-				love.graphics.draw(SecondaryCharacter, 400-(SecondaryCharacter:getWidth()*0.75), 0+(240-(SecondaryCharacter:getHeight()*0.75)), 0, 0.75, 0.75)	
-				if RequireTouch or QuesitonNotfication then
-					love.graphics.printf(Speaker, NameFont, 0, 0, 400, "center", 0, 1, 1)
-					love.graphics.printf(ScriptText, font, 0, 40, 400, "center", 0, 1, 1)
-				end
+	if love._console == "3ds" then --Any of the 2/3DS models
+		if Screen ~= "bottom" then --400*2x240
+			love.graphics.draw(Image, (ScreenWidth-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getWidth()))/2, (ScreenHeight-(math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(ScreenWidth/Image:getWidth(), ScreenHeight/Image:getHeight()))
+			love.graphics.draw(Character, 0, 0+(240-(Character:getHeight()*0.75)), 0, 0.75, 0.75)
+			love.graphics.draw(SecondaryCharacter, 400-(SecondaryCharacter:getWidth()*0.75), 0+(240-(SecondaryCharacter:getHeight()*0.75)), 0, 0.75, 0.75)	
+			if RequireTouch or QuesitonNotfication then
+				love.graphics.printf(Speaker, NameFont, 0, 0, 400, "center", 0, 1, 1)
+				love.graphics.printf(ScriptText, font, 0, 40, 400, "center", 0, 1, 1)
 			end
-			if Screen == "bottom" then --320x240
-				if RequireTouch then
-					love.graphics.draw(Image, (BottomScreenWidth-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getWidth()))/2, (BottomScreenHeight-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight()))
-					return
-				end
-				if not QuesitonNotfication then
-					love.graphics.printf(Speaker, NameFont, 0, 0, 320, "center", 0, 1, 1)
-					love.graphics.printf(ScriptText, font, 0, 40, 320, "center", 0, 1, 1)
-				end
-				if LoadingMusic then
-					love.graphics.printf("Loading Song", font, 0, 180, 320, "center", 0, 1, 1)
-				end
-				if QuesitonNotfication == true then
-					GeneralDraw(Screen)
-					if QuesitonNotfication == true and MobileMode == false then
-						for i = 1,#QuestionFindLine,1 do
-							love.graphics.printf(i .. " = " .. QuestionOptionText[i], font, 0, ScreenHeight/(5)+i*50, ScreenWidth, "center", 0, 1, 1)
-						end
-						--love.graphics.printf(#ScriptContainer[Line].question/2 .. " = " .. QuestionOptionText[1] .. "\nSpace = " .. QuestionOptionText[2], font, 0, ScreenHeight/4, ScreenWidth, "center", 0, 1, 1)
+		end
+		if Screen == "bottom" then --320x240
+			if RequireTouch then
+				love.graphics.draw(Image, (BottomScreenWidth-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getWidth()))/2, (BottomScreenHeight-(math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight())*Image:getHeight()))/2, 0, math.min(BottomScreenWidth/Image:getWidth(), BottomScreenHeight/Image:getHeight()))
+				return
+			end
+			if not QuesitonNotfication then
+				love.graphics.printf(Speaker, NameFont, 0, 0, 320, "center", 0, 1, 1)
+				love.graphics.printf(ScriptText, font, 0, 40, 320, "center", 0, 1, 1)
+			end
+			if LoadingMusic then
+				love.graphics.printf("Loading Song", font, 0, 180, 320, "center", 0, 1, 1)
+			end
+			if QuesitonNotfication == true then
+				GeneralDraw(Screen)
+				if QuesitonNotfication == true and MobileMode == false then
+					for i = 1,#QuestionFindLine,1 do
+					love.graphics.printf(i .. " = " .. QuestionOptionText[i], font, 0, ScreenHeight/(5)+i*50, BottomScreenWidth, "center", 0, 1, 1)
 					end
-					--love.graphics.printf("A = " .. QuestionOptionText[1] .. "\nB = " .. QuestionOptionText[2], font, 0, 180, 320, "center", 0, 1, 1)
+					--love.graphics.printf(#ScriptContainer[Line].question/2 .. " = " .. QuestionOptionText[1] .. "\nSpace = " .. QuestionOptionText[2], font, 0, ScreenHeight/4, ScreenWidth, "center", 0, 1, 1)
 				end
-			end
-		else --switch
-			GeneralDraw(Screen)
-			if QuesitonNotfication == true and MobileMode == false then
-				love.graphics.printf("A = " .. QuestionOptionText[1] .. "\nB = " .. QuestionOptionText[2], font, 0, ScreenHeight/4, ScreenWidth, "center", 0, 1, 1)
+				--love.graphics.printf("A = " .. QuestionOptionText[1] .. "\nB = " .. QuestionOptionText[2], font, 0, 180, 320, "center", 0, 1, 1)
 			end
 		end
-	else if screen ~= nil then --WiiU
-			GeneralDraw(Screen)
-			if QuesitonNotfication == true and MobileMode == false then
-				love.graphics.printf("A = " .. QuestionOptionText[1] .. "\nB = " .. QuestionOptionText[2], font, 0, ScreenHeight/4, ScreenWidth, "center", 0, 1, 1)
+	elseif love._console == "switch" then --switch
+		GeneralDraw(Screen)
+		if QuesitonNotfication == true and MobileMode == false then
+			for i = 1,#QuestionFindLine,1 do
+				love.graphics.printf((buttons[i] or i) .. " = " .. QuestionOptionText[i], font, 0, ScreenHeight/(5)+i*50, ScreenWidth, "center", 0, 1, 1)
 			end
 		end
+	elseif love._console == "wiiu" then --WiiU
+		GeneralDraw(Screen)
+		if QuesitonNotfication == true and MobileMode == false then
+			for i = 1,#QuestionFindLine,1 do
+				love.graphics.printf((buttons[i] or i) .. " = " .. QuestionOptionText[i], font, 0, ScreenHeight/(5)+i*50, ScreenWidth, "center", 0, 1, 1)
+			end
+		end
+	else
 		--pc, mobile or web
 		GeneralDraw(Screen)
 		if QuesitonNotfication == true and MobileMode == false then
