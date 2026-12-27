@@ -60,11 +60,6 @@ function love.load()
 	if not love._console then
 		canvas = love.graphics.newCanvas(ScreenWidth, ScreenHeight)
 	end
-	if love._console then
-		if love._console == "3ds" or love._console == "wiiu" then
-			--canvasBottom = love.graphics.newCanvas(BottomScreenWidth, BottomScreenHeight)
-		end
-	end
 
 	DrawNext()
 
@@ -311,6 +306,7 @@ function DrawNext()
 		if QuestionAwnser ~= "" and QuestionAwnser ~= nil then
 			Line = QuestionFindLine[QuestionAwnser]
 			QuestionFindLine = {}
+			QuestionOptionText = {}
 			QuesitonNotfication = false
 		end
 		if QuestionAwnser == "" then
