@@ -640,7 +640,7 @@ function GeneralDraw(Screen)
 			love.graphics.printf(QuestionOptionText[i] .. " = " .. QuestionFindLine[i], NameFont, 0, ScreenHeight/1.6-i*50, ScreenWidth, "center", 0, 1, 1)
 		end
 
-		if DebugX ~= null and DebugY ~= null and DebugX ~= 0 and DebugY ~= 0 then
+		if DebugX ~= nil and DebugY ~= nil and DebugX ~= 0 and DebugY ~= 0 then
 			love.graphics.printf(DebugX, NameFont, 0, ScreenHeight/1.4, ScreenWidth, "center", 0, 1, 1)
 			love.graphics.printf(DebugY, NameFont, 0, ScreenHeight/1.5, ScreenWidth, "center", 0, 1, 1)
 		end
@@ -727,7 +727,7 @@ if AskForName ~= true then
 		end
 	end
 else -- still gotta add 3ds support (still gotta implement this in its entirity)
-	if screen ~= "left" and screen ~= "right" then
+	if Screen ~= "left" and Screen ~= "right" then
 		if love._console == "3ds" then --2/3DS models
 			 --2/3DS
 			--AskForName = false
