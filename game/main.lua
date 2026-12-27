@@ -57,10 +57,12 @@ function love.load()
 	YScale=0
 	SetVars = {}
 
-	canvas = love.graphics.newCanvas(ScreenWidth, ScreenHeight)
+	if not love._console then
+		canvas = love.graphics.newCanvas(ScreenWidth, ScreenHeight)
+	end
 	if love._console then
 		if love._console == "3ds" or love._console == "wiiu" then
-			canvasBottom = love.graphics.newCanvas(BottomScreenWidth, BottomScreenHeight)
+			--canvasBottom = love.graphics.newCanvas(BottomScreenWidth, BottomScreenHeight)
 		end
 	end
 
@@ -480,23 +482,13 @@ function DrawNext()
 		MusicThread:wait()
 		love.event.quit()
 	end
-	if love._console then
-		love.graphics.setCanvas(canvas)
-		love.graphics.clear(0, 0, 0, 0)
-		love.graphics.setBlendMode("alpha")
-		DrawScreen("left")
-		love.graphics.setCanvas(canvasBottom)
-		love.graphics.clear(0, 0, 0, 0)
-		love.graphics.setBlendMode("alpha")
-		DrawScreen("bottom")
-		love.graphics.setCanvas()
-	else
-		love.graphics.setCanvas(canvas)
-		love.graphics.clear(0, 0, 0, 0)
-		love.graphics.setBlendMode("alpha")
-		DrawScreen()
-		love.graphics.setCanvas()
-	end
+if not love._console then
+    love.graphics.setCanvas(canvas)
+    love.graphics.clear(0, 0, 0, 0)
+    love.graphics.setBlendMode("alpha")
+    DrawScreen()
+    love.graphics.setCanvas()
+end
 
 	if QuesitonNotfication == false then
 		Line = Line + 1
