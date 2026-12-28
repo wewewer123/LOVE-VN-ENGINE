@@ -53,8 +53,8 @@ function love.load()
 	UseY=0
 	DebugX=""
 	DebugY=""
-	XScale=0
-	YScale=0
+	XSize=0
+	YSize=0
 	SetVars = {}
 
 	canvas = love.graphics.newCanvas(ScreenWidth, ScreenHeight)
@@ -359,7 +359,7 @@ function DrawNext()
 			else
 				for u = 1,#ScriptContainer,1 do
 					if ScriptContainer[u].label then
-						if ScriptContainer[u].label:find(ScriptContainer[Line].question[i*2]) then
+						if ScriptContainer[u].label == ScriptContainer[Line].question[i*2] then
 							QuestionFindLine[i] = u
 							QuesitonNotfication = true
 						end
@@ -368,7 +368,7 @@ function DrawNext()
 				if QuestionFindLine[i] == nil then
 					for u = 1,#ScriptContainer,1 do
 						if ScriptContainer[u].text then
-							if ScriptContainer[u].text:find(ScriptContainer[Line].question[i*2]) and u ~= Line then
+							if ScriptContainer[u].text:find(ScriptContainer[Line].question[i*2], 1, true) and u ~= Line then
 								QuestionFindLine[i] = u
 								QuesitonNotfication = true
 							end
@@ -388,7 +388,7 @@ function DrawNext()
 			GotoText = ScriptContainer[Line].move
 			for i = 1,#ScriptContainer,1 do
 				if ScriptContainer[i].label then
-					if ScriptContainer[i].label:find(GotoText) then
+					if ScriptContainer[i].label == GotoText then
 						Line = i
 						DrawNext()
 						return
@@ -397,7 +397,7 @@ function DrawNext()
 			end
 			for i = 1,#ScriptContainer,1 do
 				if type(ScriptContainer[i].text) == "string" then
-					if ScriptContainer[i].text:find(GotoText) and i ~= Line then
+					if ScriptContainer[i].text:find(GotoText, 1, true) and i ~= Line then
 						Line = i
 						DrawNext()
 						return
@@ -430,7 +430,7 @@ function DrawNext()
                 else
                     for i = 1,#ScriptContainer,1 do
                         if ScriptContainer[i].label then
-                            if ScriptContainer[i].label:find(gotoLineTrue) then
+                            if ScriptContainer[i].label == GotoText then
                                 Line = i
                                 DrawNext()
                                 return
@@ -439,7 +439,7 @@ function DrawNext()
                     end
                     for i = 1,#ScriptContainer,1 do
                         if type(ScriptContainer[i].text) == "string" then
-                            if ScriptContainer[i].text:find(gotoLineTrue) and i ~= Line then
+                            if ScriptContainer[i].text:find(gotoLineTrue, 1, true) and i ~= Line then
                                 Line = i
                                 DrawNext()
                                 return
@@ -455,7 +455,7 @@ function DrawNext()
                 else
                     for i = 1,#ScriptContainer,1 do
                         if ScriptContainer[i].label then
-                            if ScriptContainer[i].label:find(gotoLineFalse) then
+                            if ScriptContainer[i].label == GotoText then
                                 Line = i
                                 DrawNext()
                                 return
@@ -464,7 +464,7 @@ function DrawNext()
                     end
                     for i = 1,#ScriptContainer,1 do
                         if type(ScriptContainer[i].text) == "string" then
-                            if ScriptContainer[i].text:find(gotoLineFalse) and i ~= Line then
+                            if ScriptContainer[i].text:find(gotoLineFalse, 1, true) and i ~= Line then
                                 Line = i
                                 DrawNext()
                                 return
@@ -562,8 +562,8 @@ function TouchScale(line)
 		XSize = tonumber(ScriptContainer[line].Xsize)
 		YSize = tonumber(ScriptContainer[line].Ysize)
 
-		--if XScale/Image:getWidth() == YScale/Image:getHeight() then
-			TouchScaleNumber = XScale/Image:getWidth()
+		--if XSize/Image:getWidth() == YSize/Image:getHeight() then
+			TouchScaleNumber = XSize/Image:getWidth()
 		--else
 		--	TouchScaleNumber = 1
 		--end
