@@ -18,6 +18,9 @@ ScriptContainer = {
     --    VarSet = {{"VariableName", "Value"}, {"VariableName2", "Value2"}},
     --    VarCheck = {{"VariableName", "Value", "GotoLabelIfTrue", "GotoLabelIfFalse"}, {"VariableName2", "Value2", "GotoLabelIfTrue2", "GotoLabelIfFalse2"}},
     --},
+    {
+        text = "This is where you put your text",
+    },
 }
 
 return { ScriptContainer, Name, NameChangable }

@@ -57,11 +57,8 @@ function love.load()
 	YSize=0
 	SetVars = {}
 
-	canvas = love.graphics.newCanvas(ScreenWidth, ScreenHeight)
-	if love._console then
-		if love._console == "3ds" or love._console == "wiiu" then
-			canvasBottom = love.graphics.newCanvas(BottomScreenWidth, BottomScreenHeight)
-		end
+	if not love._console then
+		canvas = love.graphics.newCanvas(ScreenWidth, ScreenHeight)
 	end
 
 	DrawNext()
@@ -309,6 +306,7 @@ function DrawNext()
 		if QuestionAwnser ~= "" and QuestionAwnser ~= nil then
 			Line = QuestionFindLine[QuestionAwnser]
 			QuestionFindLine = {}
+			QuestionOptionText = {}
 			QuesitonNotfication = false
 		end
 		if QuestionAwnser == "" then
@@ -480,23 +478,13 @@ function DrawNext()
 		MusicThread:wait()
 		love.event.quit()
 	end
-	if love._console then
-		love.graphics.setCanvas(canvas)
-		love.graphics.clear(0, 0, 0, 0)
-		love.graphics.setBlendMode("alpha")
-		DrawScreen("left")
-		love.graphics.setCanvas(canvasBottom)
-		love.graphics.clear(0, 0, 0, 0)
-		love.graphics.setBlendMode("alpha")
-		DrawScreen("bottom")
-		love.graphics.setCanvas()
-	else
-		love.graphics.setCanvas(canvas)
-		love.graphics.clear(0, 0, 0, 0)
-		love.graphics.setBlendMode("alpha")
-		DrawScreen()
-		love.graphics.setCanvas()
-	end
+if not love._console then
+    love.graphics.setCanvas(canvas)
+    love.graphics.clear(0, 0, 0, 0)
+    love.graphics.setBlendMode("alpha")
+    DrawScreen()
+    love.graphics.setCanvas()
+end
 
 	if QuesitonNotfication == false then
 		Line = Line + 1
@@ -652,7 +640,7 @@ function GeneralDraw(Screen)
 			love.graphics.printf(QuestionOptionText[i] .. " = " .. QuestionFindLine[i], NameFont, 0, ScreenHeight/1.6-i*50, ScreenWidth, "center", 0, 1, 1)
 		end
 
-		if DebugX ~= null and DebugY ~= null and DebugX ~= 0 and DebugY ~= 0 then
+		if DebugX ~= nil and DebugY ~= nil and DebugX ~= 0 and DebugY ~= 0 then
 			love.graphics.printf(DebugX, NameFont, 0, ScreenHeight/1.4, ScreenWidth, "center", 0, 1, 1)
 			love.graphics.printf(DebugY, NameFont, 0, ScreenHeight/1.5, ScreenWidth, "center", 0, 1, 1)
 		end
@@ -739,7 +727,7 @@ if AskForName ~= true then
 		end
 	end
 else -- still gotta add 3ds support (still gotta implement this in its entirity)
-	if screen ~= "left" and screen ~= "right" then
+	if Screen ~= "left" and Screen ~= "right" then
 		if love._console == "3ds" then --2/3DS models
 			 --2/3DS
 			--AskForName = false
