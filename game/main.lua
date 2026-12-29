@@ -303,6 +303,10 @@ function DrawNext()
 	UseY = 0
 
 	if QuesitonNotfication then
+		if QuestionFindLine[QuestionAwnser] == nil then
+    		QuestionAwnser = ""
+    		return
+		end
 		if QuestionAwnser ~= "" and QuestionAwnser ~= nil then
 			Line = QuestionFindLine[QuestionAwnser]
 			QuestionFindLine = {}
@@ -428,7 +432,7 @@ function DrawNext()
                 else
                     for i = 1,#ScriptContainer,1 do
                         if ScriptContainer[i].label then
-                            if ScriptContainer[i].label == GotoText then
+                            if ScriptContainer[i].label == GotoLineTrue then
                                 Line = i
                                 DrawNext()
                                 return
@@ -453,7 +457,7 @@ function DrawNext()
                 else
                     for i = 1,#ScriptContainer,1 do
                         if ScriptContainer[i].label then
-                            if ScriptContainer[i].label == GotoText then
+                            if ScriptContainer[i].label == GotoLineFalse then
                                 Line = i
                                 DrawNext()
                                 return
